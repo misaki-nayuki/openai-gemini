@@ -3,7 +3,7 @@ import worker from "../src/worker.mjs";
 export default worker.fetch;
 
 export const config = {
-  runtime: "edge", 
+  runtime: "edge",
   // Available languages and regions for Google AI Studio and Gemini API
   // https://ai.google.dev/gemini-api/docs/available-regions#available_regions
   // Vercel Edge Network Regions
@@ -15,7 +15,6 @@ export const config = {
     "cle1",
     "cpt1",
     "dub1",
-    "dxb1",
     "fra1",
     "gru1",
     //"hkg1",
