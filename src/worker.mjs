@@ -233,8 +233,17 @@ const adjustProps = (schemaPart) => {
   if (Array.isArray(schemaPart)) {
     schemaPart.forEach(adjustProps);
   } else {
-    if (schemaPart.type === "object" && schemaPart.properties && schemaPart.additionalProperties === false) {
+    // Gemini Schema rejects the additionalProperties keyword outright 鈥?strip it whatever its value.
+    if ("additionalProperties" in schemaPart) {
       delete schemaPart.additionalProperties;
+    }
+    // Gemini Schema rejects the const keyword 鈥?convert to an equivalent single-value enum (string only).
+    if ("const" in schemaPart) {
+      const v = schemaPart.const;
+      delete schemaPart.const;
+      if (typeof v === "string") {
+        schemaPart.enum = [v];
+      }
     }
     Object.values(schemaPart).forEach(adjustProps);
   }
